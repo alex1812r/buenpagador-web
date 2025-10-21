@@ -1,0 +1,1 @@
+export { auth as firebaseAuth, db as firestoreApi } from './firebase';
