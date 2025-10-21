@@ -11,13 +11,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const isMobile = useIsMobile();
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen nebula-bg  flex flex-col">
       {isMobile && <TopBar />}
       <Sidebar />
       <div
         className={`flex-1 transition-all duration-300 ${
           isMobile
-            ? "ml-0 pt-20" // En mobile: sin margen izquierdo, con padding top para el TopBar
+            ? "ml-0 pt-20" // On mobile: no left margin, with top padding for TopBar
             : isCollapsed
             ? "ml-[80px]"
             : "ml-[280px]"

@@ -205,3 +205,8 @@ All colors MUST be HSL.
   box-shadow: 0 6px 30px rgba(255, 220, 0, 0.6);
   transform: translateY(-2px);
 }
+
+/* Clase para desactivar la elevación en botones yellow */
+.btn-yellow.no-elevate:hover {
+  transform: none;
+}

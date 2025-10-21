@@ -15,7 +15,7 @@ const SidebarContext = createContext<SidebarContextType | undefined>(undefined)
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false)
-  const [isOpen, setIsOpen] = useState(false) // Para mobile: hidden/visible
+  const [isOpen, setIsOpen] = useState(false) // For mobile: hidden/visible
 
   useEffect(() => {
     const saved = localStorage.getItem("sidebar-collapsed")

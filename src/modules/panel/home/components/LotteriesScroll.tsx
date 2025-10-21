@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { ChevronLeftIcon, ChevronRightIcon } from "@/shared/components/icons"
+import { Button } from "@/shared/components/ui"
 // import { BettingDialog } from "@/components/betting-dialog"
 
 const lotteries = [
@@ -64,18 +65,22 @@ export default function LotteriesScroll() {
       <div className="flex items-center justify-between mb-8">
         <h2 className="text-2xl sm:text-3xl font-bold text-white">Todos los Sorteos</h2>
         <div className="flex gap-2">
-          <button
+          <Button
             onClick={() => handleScroll("left")}
-            className="glass rounded-full w-12 h-12 flex items-center justify-center hover:bg-white/10 transition-all"
+            variant="icon"
+            size="sm"
+            className="w-12 h-12"
           >
             <ChevronLeftIcon className="w-6 h-6" />
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={() => handleScroll("right")}
-            className="glass rounded-full w-12 h-12 flex items-center justify-center hover:bg-white/10 transition-all"
+            variant="icon"
+            size="sm"
+            className="w-12 h-12"
           >
             <ChevronRightIcon className="w-6 h-6" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -96,12 +101,15 @@ export default function LotteriesScroll() {
                 <span className="font-bold text-yellow-400 text-lg">{lottery.prize}</span>
               </div>
 
-              <button
+              <Button
                 onClick={() => setBettingOpen(true)}
-                className="w-full btn-yellow rounded-2xl py-3 text-sm font-bold"
+                variant="primary"
+                size="md"
+                fullWidth
+                className="rounded-2xl py-3 text-sm font-bold"
               >
                 JUGAR AHORA
-              </button>
+              </Button>
 
               <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
             </div>

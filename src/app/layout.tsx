@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     images: "https://lovable.dev/opengraph-image-p98pqg.png",
   },
 };
-// 2. Configurar la fuente
+// 2. Configure the font
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
   subsets: ["latin"],
@@ -52,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* 3. Aplicar la fuente al body */}
+      {/* 3. Apply font to body */}
       <body className={roboto.className}>
         <AuthProvider>
           <SidebarProvider>

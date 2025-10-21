@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth, useSidebar } from "@/shared/contexts";
+import { Button } from "@/shared/components/ui";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   HomeIcon,
@@ -45,23 +46,23 @@ const loggedInMenuItems = [
 ];
 
 export default function Sidebar() {
-  const { isLoggedIn, logout } = useAuth();
+  const { isLoggedIn, signOut } = useAuth();
   const pathname = usePathname();
   const { isCollapsed, toggleCollapse, isOpen, closeSidebar } = useSidebar();
   const isMobile = useIsMobile();
 
   const menuItems = isLoggedIn ? loggedInMenuItems : guestMenuItems;
 
-  // Cerrar sidebar en mobile cuando cambia la ruta
+  // Close sidebar on mobile when route changes
   useEffect(() => {
     if (isMobile && isOpen) {
       closeSidebar();
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, isMobile]); // Removemos closeSidebar e isOpen de las dependencias para evitar loops
+  }, [pathname, isMobile]); // Remove closeSidebar and isOpen from dependencies to avoid loops
 
-  // En mobile: manejar el botón como cerrar
-  // En desktop: manejar el botón como colapsar
+  // On mobile: handle button as close
+  // On desktop: handle button as collapse
   const handleToggle = () => {
     if (isMobile) {
       closeSidebar();
@@ -70,7 +71,7 @@ export default function Sidebar() {
     }
   };
 
-  // Handler para cerrar sidebar en mobile cuando se hace clic en un enlace
+  // Handler to close sidebar on mobile when clicking a link
   const handleLinkClick = () => {
     if (isMobile) {
       closeSidebar();
@@ -79,22 +80,22 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* Overlay para mobile */}
+      {/* Mobile overlay */}
       {isMobile && isOpen && (
         <div
           className="fixed inset-0 bg-black/60 z-40 backdrop-blur-sm"
           onClick={closeSidebar}
-          aria-label="Cerrar menú"
+          aria-label="Close menu"
         />
       )}
 
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed left-0 top-0 h-screen flex flex-col z-50 transition-all duration-300 bg-background",
-          // Desktop: comportamiento colapsable
+          "fixed left-0 top-0 h-screen flex flex-col z-50 transition-all duration-300",
+          // Desktop: collapsible behavior
           !isMobile && (isCollapsed ? "w-[80px]" : "w-[280px]"),
-          // Mobile: comportamiento ocultar/mostrar con animación slide
+          // Mobile: hide/show behavior with slide animation
           isMobile && "w-[280px]",
           isMobile && (isOpen ? "translate-x-0" : "-translate-x-full")
         )}
@@ -105,21 +106,25 @@ export default function Sidebar() {
           isMobile ? "py-6 px-6" : isCollapsed ? "py-6 px-2" : "py-6 px-6"
         )
       }>
-        <button
+        <Button
           onClick={handleToggle}
+          variant="primary"
+          size="sm"
+          elevate={false}
           className={cn(
-            "absolute -right-3 top-8 w-6 h-6 rounded-full bg-yellow-400 hover:bg-yellow-500 flex items-center justify-center text-gray-900 shadow-lg transition-all z-10 pointer-events-auto cursor-pointer",
-            // En mobile, ocultar el botón cuando el sidebar está cerrado
+            "absolute -right-3 top-8 w-6 h-6 rounded-full shadow-lg z-10 pointer-events-auto",
+            // On mobile, hide button when sidebar is closed
             isMobile && !isOpen && "-translate-x-full opacity-0"
           )}
           aria-label={
             isMobile 
-              ? "Cerrar menú" 
+              ? "Close menu" 
               : isCollapsed 
-              ? "Expandir menú" 
-              : "Colapsar menú"
+              ? "Expand menu" 
+              : "Collapse menu"
           }
         >
+          <div className="fixed">
           {isMobile ? (
             <X className="w-4 h-4" />
           ) : isCollapsed ? (
@@ -127,7 +132,8 @@ export default function Sidebar() {
           ) : (
             <ChevronLeft className="w-4 h-4" />
           )}
-        </button>
+          </div>
+        </Button>
 
         <Link href="/" onClick={handleLinkClick} className="block mb-12">
           <div
@@ -183,7 +189,7 @@ export default function Sidebar() {
         {isLoggedIn && (
           <>
             {(isMobile || !isCollapsed) && (
-              <div className="glass rounded-xl p-4 mb-4">
+              <div className="glass rounded-xl p-4 my-4">
                 <div className="text-sm text-white/60 mb-1">Balance Total</div>
                 <div className="text-2xl font-bold text-yellow-400">
                   $1,250.00
@@ -197,19 +203,21 @@ export default function Sidebar() {
                 </Link>
               </div>
             )}
-            <button
-              onClick={logout}
+            <Button
+              onClick={signOut}
+              variant="nav"
+              size="md"
+              fullWidth
+              elevate={false}
               className={cn(
-                "w-full px-4 py-3 rounded-xl text-white/60 hover:text-white hover:bg-white/5 transition-all flex items-center",
-                isMobile ? "gap-3" : isCollapsed ? "justify-center" : "gap-3"
+                "px-4 py-3 rounded-xl flex items-center justify-start gap-3",
               )}
-              title={!isMobile && isCollapsed ? "Cerrar Sesión" : undefined}
             >
               <LogoutIcon className="w-5 h-5" />
               {(isMobile || !isCollapsed) && (
                 <span className="font-medium">Cerrar Sesión</span>
               )}
-            </button>
+            </Button>
           </>
         )}
       </div>

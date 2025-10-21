@@ -4,20 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { useSidebar } from "@/shared/contexts";
+import { Button } from "@/shared/components/ui";
 
 export default function TopBar() {
   const { openSidebar } = useSidebar();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 h-16 bg-background border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-40 h-16  border-b border-white/10">
       <div className="glass-strong h-full px-4 flex items-center justify-between">
-        <button
+        <Button
           onClick={openSidebar}
-          className="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-all"
+          variant="ghost"
+          size="sm"
+          className="w-10 h-10 rounded-lg"
+          elevate={false}
           aria-label="Abrir menú"
         >
           <Menu className="w-6 h-6" />
-        </button>
+        </Button>
 
         <Link href="/" className="flex items-center gap-2">
           <Image
@@ -32,7 +36,7 @@ export default function TopBar() {
           </h1>
         </Link>
 
-        {/* Espacio para futuras acciones (notificaciones, etc) */}
+        {/* Space for future actions (notifications, etc) */}
         <div className="w-10" />
       </div>
     </header>

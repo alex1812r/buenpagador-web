@@ -7,38 +7,68 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import { useRouter } from "next/navigation";
 import { TUser } from "../types/user.types";
+import { firebaseClient } from "../api";
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut as signOutFirebase,
+} from "firebase/auth";
 
 export type TAuthContextType = {
   user: TUser | null;
-  login: (email: string, password: string) => void;
-  logout: () => void;
+  signIn: (email: string, password: string) => Promise<void>;
+  signOut: () => Promise<void>;
   isLoggedIn: boolean;
+  isSigningIn: boolean;
 };
 
 const AuthContext = createContext<TAuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<TUser | null>(null);
-  const router = useRouter();
+  const [isSigningIn, setIsSigningIn] = useState(false);
 
   useEffect(() => {
-    // TODO: IMPLEMENT AUTH STATE CHANGED
+    const unsubscribe = onAuthStateChanged(firebaseClient.auth, (user) => {
+      setUser(
+        user
+          ? {
+              id: user.uid,
+              email: user.email ?? "",
+              name: user.displayName ?? "",
+              role: "guest",
+            }
+          : null
+      );
+    });
+
+    return () => unsubscribe();
   }, []);
 
-  const login = (email: string, password: string) => {
-    // TODO: Implement login
+  const signIn = async (email: string, password: string) => {
+    try {
+      setIsSigningIn(true);
+      await signInWithEmailAndPassword(firebaseClient.auth, email, password);
+    } catch (error) {
+      console.error("Error al iniciar sesión:", error);
+      throw error;
+    } finally {
+      setIsSigningIn(false);
+    }
   };
 
-  const logout = () => {
-    // TODO: Implement logout
+  const signOut = async () => {
+    try {
+      await signOutFirebase(firebaseClient.auth);
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+      throw error;
+    }
   };
 
   return (
-    <AuthContext.Provider
-      value={{ user, login, logout, isLoggedIn: !!user }}
-    >
+    <AuthContext.Provider value={{ user, signIn, signOut, isLoggedIn: !!user, isSigningIn }}>
       {children}
     </AuthContext.Provider>
   );
