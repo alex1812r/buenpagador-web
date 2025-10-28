@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import { Button } from "@/shared/components/ui";
-// import { BettingDialog } from "@/components/betting-dialog"
+import { BettingDialog } from "@/shared/components";
 
 export default function HeroSection() {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [bettingOpen, setBettingOpen] = useState(false);
 
   return (
@@ -73,7 +72,7 @@ export default function HeroSection() {
         </div>
       </section>
 
-      {/* <BettingDialog open={bettingOpen} onOpenChange={setBettingOpen} /> */}
+      <BettingDialog open={bettingOpen} onClose={() => setBettingOpen(false)} />
     </>
   );
 }

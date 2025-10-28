@@ -35,7 +35,7 @@ const guestMenuItems = [
 
 const loggedInMenuItems = [
   { id: "jugar", label: "Jugar", icon: PlayIcon, href: createRoute("") },
-  { id: "billetera", label: "Billetera", icon: WalletIcon, href: createRoute("wallet") },
+  { id: "billetera", label: "Puntos", icon: WalletIcon, href: createRoute("points") },
   {
     id: "historial",
     label: "Mi Historial",
