@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { FormInput, FormSelect } from "@/shared/components/ui";
 import { TAnimal } from "./betting.types";
 
 const games = [
@@ -125,7 +126,7 @@ export default function BettingForm({ selectedAnimals }: TBettingFormProps) {
                       <p className="text-xs text-white/60">#{animal.number}</p>
                     </div>
                   </div>
-                  <input
+                  <FormInput
                     type="number"
                     value={animal.amount}
                     onChange={(e) => {
@@ -133,7 +134,7 @@ export default function BettingForm({ selectedAnimals }: TBettingFormProps) {
                       updateBetAmount(i, +e.target.value);
                     }}
                     placeholder="0.00"
-                    className="w-20 bg-white/10 backdrop-blur-sm border border-white/20 rounded-md px-2 py-1 text-white text-xs placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-yellow-400"
+                    className="w-20"
                   />
                 </div>
               );
@@ -147,13 +148,12 @@ export default function BettingForm({ selectedAnimals }: TBettingFormProps) {
         <label className="block text-xs font-semibold text-white mb-1">
           Juego
         </label>
-        <select
+        <FormSelect
           value={selectedGame}
           onChange={(e) => {
             setSelectedGame(e.target.value);
             setSelectedTime("");
           }}
-          className="w-full bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-yellow-400"
         >
           <option value="" className="bg-[#0c0c0c]">
             Seleccione...
@@ -163,7 +163,7 @@ export default function BettingForm({ selectedAnimals }: TBettingFormProps) {
               {game.name}
             </option>
           ))}
-        </select>
+        </FormSelect>
       </div>
 
       {/* Time selection */}
@@ -171,11 +171,10 @@ export default function BettingForm({ selectedAnimals }: TBettingFormProps) {
         <label className="block text-xs font-semibold text-white mb-1">
           Hora del Sorteo
         </label>
-        <select
+        <FormSelect
           value={selectedTime}
           onChange={(e) => setSelectedTime(e.target.value)}
           disabled={!selectedGame}
-          className="w-full bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-yellow-400 disabled:opacity-50"
         >
           <option value="" className="bg-[#0c0c0c]">
             Seleccione...
@@ -185,7 +184,7 @@ export default function BettingForm({ selectedAnimals }: TBettingFormProps) {
               {time}
             </option>
           ))}
-        </select>
+        </FormSelect>
       </div>
 
       {/* Total */}

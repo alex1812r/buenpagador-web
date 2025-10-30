@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth, useSidebar } from "@/shared/contexts";
 import { Button } from "@/shared/components/ui";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Shield, X } from "lucide-react";
 import {
   HomeIcon,
   ResultsIcon,
@@ -41,6 +41,12 @@ const loggedInMenuItems = [
     label: "Mi Historial",
     icon: HistoryIcon,
     href: createRoute("history"),
+  },
+  {
+    id: "admin",
+    label: "Admin",
+    icon: Shield,
+    href: "/admin",
   },
   { id: "perfil", label: "Mi Perfil", icon: ProfileIcon, href: createRoute("profile") },
 ];
