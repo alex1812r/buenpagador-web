@@ -1,8 +1,8 @@
 export const dynamic = 'force-static';
-import { BetsView } from "@/modules/admin";
+import { BetsListView } from "@/modules/admin";
 
 export default function Page() {
-  return <BetsView />;
+  return <BetsListView />;
 }
 
 

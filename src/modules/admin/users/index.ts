@@ -1,3 +1,4 @@
-export { default as UsersView } from './UsersView';
+export { default as UsersListView } from './users-list/UsersListView';
+export type { TUser } from './users.types';
 
 

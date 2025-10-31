@@ -1,8 +1,7 @@
-export const dynamic = 'force-static';
-import { AgenciesView } from "@/modules/admin";
+import { AgenciesListView } from "@/modules/admin";
 
-export default function Page() {
-  return <AgenciesView />;
+export default function AgenciesListPage() {
+  return <AgenciesListView />;
 }
 
 

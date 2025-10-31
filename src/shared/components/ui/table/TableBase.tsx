@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 
 export type ColumnProps<T> = {
   title: React.ReactNode;
-  key: Extract<keyof T, string>;
+  key: Extract<keyof T, string> | string;
   render?: (val: T) => React.ReactNode;
 }
 
@@ -13,7 +13,7 @@ export type TableBaseProps<T> = {
 
 export default function TableBase<T>({ columns, data }: TableBaseProps<T>) {
   return (
-    <div className={`glass rounded-xl overflow-hidden`}>
+    <div className={`glass rounded-xl`}>
       <div className="overflow-x-auto">
         <table className={`w-full`}>
           <thead>

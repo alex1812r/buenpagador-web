@@ -1,8 +1,8 @@
 export const dynamic = 'force-static';
-import { UsersView } from "@/modules/admin";
+import { UsersListView } from "@/modules/admin";
 
 export default function Page() {
-  return <UsersView />;
+  return <UsersListView />;
 }
 
 

@@ -29,8 +29,6 @@ export default function BettingDialog({ open, onClose }: TBettingDialogProps) {
   return (
     <DialogBase open={open} onClose={onClose} size="full">
       <div className="relative px-4  pt-12 pb-6 flex flex-row gap-4 bg-[#0c0c0c] border-white/10 rounded-lg">
-        {/* Botón de cerrar */}
-        
         <Button
           variant="icon"
           size="sm"
